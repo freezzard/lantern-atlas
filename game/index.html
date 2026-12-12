@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Atlas - a fog cartographer maze</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 L28 16 L16 30 L4 16 Z' fill='%23ffb84d'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%230f766e'/%3E%3C/svg%3E">
+<meta name="description" content="Walk a procedural labyrinth by lantern light, ink the atlas minimap with your footsteps, recover three gold sigils, and escape through the emerald gate before the oil runs out.">
+<style>
+  html, body { margin: 0; padding: 0; background: #171310; height: 100%; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: Georgia, 'Times New Roman', serif; }
+  #atlas-stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9;
+    box-shadow: 0 24px 80px rgba(0,0,0,.65), 0 0 0 3px #4e3a27; }
+  #atlas-canvas { width: 100%; height: 100%; display: block; background: #2a2119; cursor: crosshair; }
+  #atlas-fallback { position: absolute; inset: auto 24px 24px 24px; color: #f3dfae; background: rgba(10,14,22,.94);
+    border: 2px solid #c9a061; border-radius: 12px; padding: 16px 20px; font-size: 19px; line-height: 1.45; }
+  #atlas-fallback strong { color: #ffd97a; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<main id="atlas-stage" aria-label="Lantern Atlas maze game">
+  <canvas id="atlas-canvas" width="1280" height="720"></canvas>
+  <div id="atlas-fallback">
+    <strong>LANTERN ATLAS</strong> is lighting its lantern.
+    Walk with WASD or the arrow keys, or click to drop a pathfinding pin.
+    Recover the 3 gold sigils, ink the atlas as you explore, and reach the
+    emerald EXIT before the timer empties. If this note stays, enable
+    JavaScript to play the maze.
+  </div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
