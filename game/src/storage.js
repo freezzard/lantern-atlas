@@ -3,7 +3,11 @@
 // so every read and write is guarded and the game simply plays on
 // without a remembered best when the browser refuses. Nothing here
 // leaves the machine: the atlas remembers only how fast its own
-// cartographer once escaped, and which run she is on.
+// cartographer once escaped, and which run she is on. The run
+// counter also sizes the next labyrinth and its lantern-oil
+// budget, so remembering it keeps later expeditions growing
+// gently instead of resetting to the first small maze every
+// time the page is reopened in the same browser profile.
 const BEST_KEY = 'lantern-atlas-best-seconds';
 const RUN_KEY = 'lantern-atlas-run-count';
 
